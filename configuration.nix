@@ -27,7 +27,7 @@
 
   boot.loader.grub = {
     enable = true;
-    theme = ./minegrub-world-sel-theme/minegrub-world-selection;
+    theme = "${inputs.minegrub-world-sel-theme}/minegrub-world-selection";
     efiSupport = true;
     device = "nodev";
     useOSProber = true; # Detect other OSes
@@ -248,6 +248,8 @@
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
     warn-dirty = false;
+    max-jobs = "auto";
+    cores = 0;
   };
 
   nix.optimise = {
@@ -268,6 +270,7 @@
     doc.enable = false;
     info.enable = false;
     nixos.enable = false;
+    man.cache.enable = false;
   };
 
   # ==========================================
@@ -305,7 +308,7 @@
   users.defaultUserShell = pkgs.bash;
 
   # ==========================================
-  # SYSTEM PACKAGES (Optimized for 64GB USB)
+  # SYSTEM PACKAGES
   # ==========================================
   environment.systemPackages = with pkgs; [
     (callPackage ./rakazo.nix {})
@@ -320,6 +323,7 @@
     btop
     cargo
     cargo-nextest
+    chromium # driven by the chrome-devtools MCP for THORN play-checks
     claude-code
     clippy
     curl
@@ -348,6 +352,7 @@
     inotify-tools
     jaq
     jdk21
+    jujutsu
     xwayland
     killall
     libreoffice-stable

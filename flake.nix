@@ -1,5 +1,5 @@
 {
-  description = "NixOS configuration - Optimized for 64GB USB";
+  description = "NixOS configuration";
 
   inputs = {
     # Pinned nixpkgs commit
@@ -72,7 +72,15 @@
     };
 
     # Claude Desktop (official .deb repack, kept current by numtide)
-    llm-agents.url = "github:numtide/llm-agents.nix";
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    minegrub-world-sel-theme = {
+      url = "path:/home/lazy/.local/share/minegrub-world-sel-theme";
+      flake = false;
+    };
 
     # Thorn desktop build. Local checkout: the GitHub repo is private and
     # `sudo nixos-rebuild` fetches as root, which has no GitHub login.
