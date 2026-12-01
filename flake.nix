@@ -57,6 +57,16 @@
       flake = false;
     };
 
+    emil-skills-src = {
+      url = "github:emilkowalski/skills";
+      flake = false;
+    };
+
+    vercel-skills-src = {
+      url = "github:vercel-labs/skills";
+      flake = false;
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

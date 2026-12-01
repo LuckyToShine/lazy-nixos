@@ -312,7 +312,7 @@
   # ==========================================
   environment.systemPackages = with pkgs; [
     (callPackage ./rakazo.nix {})
-    # Essentials & Core CLI Utilities
+    # Essentials & Core CLI Utilities (A-Z)
     alacritty
     ani-cli
     aria2
@@ -350,6 +350,7 @@
     gnumake
     grim
     inotify-tools
+    imagemagick
     jaq
     jdk21
     jujutsu
@@ -375,6 +376,7 @@
     playerctl
     pnpm
     procps
+    python3Packages.pillow
     ripgrep
     rustc
     rustfmt
@@ -386,6 +388,7 @@
     stylua
     syncplay
     tldr
+    tree-sitter
     unrar
     unzip
     vim
@@ -406,6 +409,7 @@
     zed-editor
     zenity
     zen-browser.packages."x86_64-linux".default
+    zip
 
     # Android tools
     android-studio

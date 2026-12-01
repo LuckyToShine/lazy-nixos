@@ -100,6 +100,10 @@ let
     ".agents/skills/obsidian-second-brain".source = inputs.obsidian-second-brain-src;
   } // mdFilesFrom "${inputs.obsidian-second-brain-src}/commands" "commands";
 
+  # emilkowalski/skills & vercel-labs/skills
+  emilSkills = skillsFrom "${inputs.emil-skills-src}/skills";
+  vercelSkills = skillsFrom "${inputs.vercel-skills-src}/skills";
+
   # Shared MCP servers for Claude Code and agy
   mcpConfig = {
     mcpServers = {
@@ -191,5 +195,6 @@ in
     # Ponytail (single skill)
     ".claude/skills/ponytail".source = "${inputs.ponytail-src}/skills/ponytail";
     ".agents/skills/ponytail".source = "${inputs.ponytail-src}/skills/ponytail";
-  } // claudeSkills // genericSkills // claudeObsidian // obsidianSecondBrain;
+  } // claudeSkills // genericSkills // claudeObsidian // obsidianSecondBrain
+    // emilSkills // vercelSkills;
 }
