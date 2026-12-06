@@ -30,6 +30,16 @@
       flake = false;
     };
 
+    rust-asc-src = {
+      url = "git+https://github.com/MG1937/rust_ASC?submodules=1";
+      flake = false;
+    };
+
+    agy-fast-src = {
+      url = "github:INK-Q/agy-fast";
+      flake = false;
+    };
+
     # AI Skills & Prompts
     ponytail-src = {
       url = "github:DietrichGebert/ponytail";
@@ -64,6 +74,16 @@
 
     vercel-skills-src = {
       url = "github:vercel-labs/skills";
+      flake = false;
+    };
+
+    android-re-skill-src = {
+      url = "github:SimoneAvogadro/android-reverse-engineering-skill";
+      flake = false;
+    };
+
+    janestreet-skills-src = {
+      url = "github:janestreet/agent_skills";
       flake = false;
     };
 

@@ -62,6 +62,33 @@ let
     exec ${pkgs.nodejs_22}/bin/npx -y omniroute@latest "$@"
   '';
 
+  rust-asc = pkgs.rustPlatform.buildRustPackage {
+    pname = "rust_ASC";
+    version = "unstable";
+    src = inputs.rust-asc-src;
+    cargoHash = "sha256-RxmdV70RwAACklRi7H7iOHHSblprAu/XQxpAJXvanCY=";
+  };
+
+  agy-fast = pkgs.stdenvNoCC.mkDerivation {
+    pname = "agy-fast";
+    version = (builtins.fromJSON (builtins.readFile "${inputs.agy-fast-src}/package.json")).version;
+    src = inputs.agy-fast-src;
+    dontBuild = true;
+    installPhase = ''
+      mkdir -p $out/lib/agy-fast $out/bin
+      cp -r package.json plugin.json mcp_config.json hooks.json rules assets dist scripts $out/lib/agy-fast/
+      cat > $out/bin/agy-fast <<EOF
+      #!${pkgs.runtimeShell}
+      exec ${pkgs.nodejs_22}/bin/node $out/lib/agy-fast/scripts/install.mjs "\$@"
+      EOF
+      cat > $out/bin/agy-fast-mcp <<EOF
+      #!${pkgs.runtimeShell}
+      exec ${pkgs.nodejs_22}/bin/node $out/lib/agy-fast/dist/mcp-server.mjs "\$@"
+      EOF
+      chmod +x $out/bin/agy-fast $out/bin/agy-fast-mcp
+    '';
+  };
+
   # Dynamically map all skills from addyosmani/agent-skills
   agentSkillNames = builtins.attrNames (builtins.readDir "${inputs.agent-skills-src}/skills");
 
@@ -104,6 +131,17 @@ let
   emilSkills = skillsFrom "${inputs.emil-skills-src}/skills";
   vercelSkills = skillsFrom "${inputs.vercel-skills-src}/skills";
 
+  # SimoneAvogadro/android-reverse-engineering-skill
+  androidReSkills = skillsFrom "${inputs.android-re-skill-src}/plugins/android-reverse-engineering/skills";
+
+  # janestreet/agent_skills (top-level dirs containing SKILL.md)
+  janestreetSkills = builtins.listToAttrs (builtins.concatMap (name: [
+    { name = ".claude/skills/${name}"; value.source = "${inputs.janestreet-skills-src}/${name}"; }
+    { name = ".agents/skills/${name}"; value.source = "${inputs.janestreet-skills-src}/${name}"; }
+  ]) (builtins.filter (name:
+    builtins.pathExists "${inputs.janestreet-skills-src}/${name}/SKILL.md"
+  ) (builtins.attrNames (builtins.readDir inputs.janestreet-skills-src))));
+
   # Shared MCP servers for Claude Code and agy
   mcpConfig = {
     mcpServers = {
@@ -116,6 +154,13 @@ let
         command = "${pkgs.python3.withPackages (_: [ (pkgs.python3Packages.toPythonModule graphify) ])}/bin/python";
         args = [ "-m" "graphify.serve" ];
       };
+      asc = {
+        command = "${rust-asc}/bin/rust_ASC";
+        args = [ "mcp" ];
+      };
+      fast = {
+        command = "${agy-fast}/bin/agy-fast-mcp";
+      };
     };
   };
 in
@@ -127,6 +172,8 @@ in
   home.packages = [
     graphify
     omniroute
+    rust-asc
+    agy-fast
     inputs.thorn.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
   ];
@@ -196,5 +243,5 @@ in
     ".claude/skills/ponytail".source = "${inputs.ponytail-src}/skills/ponytail";
     ".agents/skills/ponytail".source = "${inputs.ponytail-src}/skills/ponytail";
   } // claudeSkills // genericSkills // claudeObsidian // obsidianSecondBrain
-    // emilSkills // vercelSkills;
+    // emilSkills // vercelSkills // androidReSkills // janestreetSkills;
 }
