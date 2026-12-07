@@ -368,6 +368,7 @@
     metadata-cleaner  
     mpv
     nodejs_22
+    notion
     neovim
     nixd
     obsidian

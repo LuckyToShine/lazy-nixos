@@ -520,11 +520,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796516472,
-        "narHash": "sha256-UF5qTfiTei72uE5I4KuX2KKG7SrhMWkBbNzgFZG3AIc=",
+        "lastModified": 1796582751,
+        "narHash": "sha256-59jzLgeRtaCRtGGHd3HaWlhlu9syqCsF25F19Kwpk1s=",
         "ref": "refs/heads/main",
-        "rev": "f853888697eeab6897e81d3a5734dda80a7e6ce4",
-        "revCount": 112,
+        "rev": "e16155120518a1df063456c6fd45ecd224512105",
+        "revCount": 117,
         "type": "git",
         "url": "file:///home/lazy/thorn"
       },
