@@ -69,6 +69,15 @@ let
     cargoHash = "sha256-RxmdV70RwAACklRi7H7iOHHSblprAu/XQxpAJXvanCY=";
   };
 
+  rust-anything = pkgs.rustPlatform.buildRustPackage {
+    pname = "rust-anything";
+    version = (builtins.fromTOML (builtins.readFile "${inputs.rust-anything-src}/Cargo.toml")).package.version;
+    src = inputs.rust-anything-src;
+    cargoHash = "sha256-78K0rTwmJB6XaZznsANPohY78rcEVReoirYZREo1RsA=";
+    # Unit/integration tests spawn `cargo fmt` and external subprocesses unavailable in sandbox.
+    doCheck = false;
+  };
+
   agy-fast = pkgs.stdenvNoCC.mkDerivation {
     pname = "agy-fast";
     version = (builtins.fromJSON (builtins.readFile "${inputs.agy-fast-src}/package.json")).version;
@@ -142,6 +151,35 @@ let
     builtins.pathExists "${inputs.janestreet-skills-src}/${name}/SKILL.md"
   ) (builtins.attrNames (builtins.readDir inputs.janestreet-skills-src))));
 
+  # Video / motion skills: one skill dir -> ~/.claude/skills and ~/.agents/skills
+  # (agy gets them through home.activation.agySkills, which mirrors ~/.claude/skills)
+  bothSkill = name: path: {
+    ".claude/skills/${name}".source = path;
+    ".agents/skills/${name}".source = path;
+  };
+
+  # kajisho5/ffmpeg-skill: the repo root is the skill (SKILL.md + scripts/ run with
+  # python3 + ffmpeg from configuration.nix). Copy only what the skill reads; the repo
+  # is 137 MB and agy would duplicate it. The MCP server is optional and not wired.
+  ffmpegSkill = pkgs.runCommand "ffmpeg-skill" { } ''
+    mkdir -p $out
+    cp -r ${inputs.ffmpeg-skill-src}/{SKILL.md,LICENSE,scripts,references,templates,docs} $out/
+    chmod -R u+w $out
+    rm -rf $out/docs/demos
+  '';
+
+  videoSkills =
+    bothSkill "hyperframes-registry" "${inputs.hyperframes-src}/skills/hyperframes-registry"
+    // bothSkill "gsap-core" "${inputs.gsap-skills-src}/skills/gsap-core"
+    // bothSkill "gsap-plugins" "${inputs.gsap-skills-src}/skills/gsap-plugins"
+    // bothSkill "remotion-maps" "${inputs.remotion-skills-src}/skills/remotion-maps"
+    // bothSkill "ffmpeg-skill" ffmpegSkill
+    // {
+      # impeccable ships a different build per agent
+      ".claude/skills/impeccable".source = "${inputs.impeccable-src}/.claude/skills/impeccable";
+      ".agents/skills/impeccable".source = "${inputs.impeccable-src}/.agents/skills/impeccable";
+    };
+
   # Shared MCP servers for Claude Code and agy
   mcpConfig = {
     mcpServers = {
@@ -161,6 +199,10 @@ let
       fast = {
         command = "${agy-fast}/bin/agy-fast-mcp";
       };
+      rust-anything = {
+        command = "${rust-anything}/bin/rust-anything";
+        args = [ "mcp" ];
+      };
     };
   };
 in
@@ -173,6 +215,7 @@ in
     graphify
     omniroute
     rust-asc
+    rust-anything
     agy-fast
     inputs.thorn.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
@@ -242,6 +285,17 @@ in
     # Ponytail (single skill)
     ".claude/skills/ponytail".source = "${inputs.ponytail-src}/skills/ponytail";
     ".agents/skills/ponytail".source = "${inputs.ponytail-src}/skills/ponytail";
+
+    # rust-anything skill
+    ".claude/skills/rust-anything".source = "${inputs.rust-anything-src}/skills/rust-anything";
+    ".agents/skills/rust-anything".source = "${inputs.rust-anything-src}/skills/rust-anything";
+
+    # Project Freeze 2027 (local skill): live symlink so plan/calendar edits need no rebuild;
+    # kept outside this repo because it holds a private schedule.
+    ".claude/skills/freeze".source =
+      config.lib.file.mkOutOfStoreSymlink "/home/lazy/.local/share/claude-skills/freeze";
+    ".agents/skills/freeze".source =
+      config.lib.file.mkOutOfStoreSymlink "/home/lazy/.local/share/claude-skills/freeze";
   } // claudeSkills // genericSkills // claudeObsidian // obsidianSecondBrain
-    // emilSkills // vercelSkills // androidReSkills // janestreetSkills;
+    // emilSkills // vercelSkills // androidReSkills // janestreetSkills // videoSkills;
 }

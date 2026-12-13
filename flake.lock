@@ -109,6 +109,22 @@
         "type": "github"
       }
     },
+    "ffmpeg-skill-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796926618,
+        "narHash": "sha256-XfzeN8bKTpntlvilRG5QRV8SLq85MaWk5TfJjC8w5YE=",
+        "owner": "kajisho5",
+        "repo": "ffmpeg-skill",
+        "rev": "b94e605d6ed5deb0d89113c92dad1248013f6793",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kajisho5",
+        "repo": "ffmpeg-skill",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -162,6 +178,22 @@
         "type": "github"
       }
     },
+    "gsap-skills-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1776815222,
+        "narHash": "sha256-dAjDpjKP16Lw7sFjfaH6UjWy+2y9hPVLCO9CEaaZni4=",
+        "owner": "greensock",
+        "repo": "gsap-skills",
+        "rev": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+        "type": "github"
+      },
+      "original": {
+        "owner": "greensock",
+        "repo": "gsap-skills",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -179,6 +211,38 @@
       "original": {
         "owner": "nix-community",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "hyperframes-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796961197,
+        "narHash": "sha256-FOdHEdozpaTSZq2B6REWTUQw9YCTDvL4FGrs9Xb4iUQ=",
+        "owner": "heygen-com",
+        "repo": "hyperframes",
+        "rev": "d25d1ab83d60a79b32f7fa23c32cb7604a322fc0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "heygen-com",
+        "repo": "hyperframes",
+        "type": "github"
+      }
+    },
+    "impeccable-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796949590,
+        "narHash": "sha256-ZjJ7OFr/nFoy3tokRJpalBKn+4KvRCJAnuzQXLCTU2g=",
+        "owner": "pbakaus",
+        "repo": "impeccable",
+        "rev": "bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pbakaus",
+        "repo": "impeccable",
         "type": "github"
       }
     },
@@ -453,6 +517,22 @@
         "type": "github"
       }
     },
+    "remotion-skills-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796641002,
+        "narHash": "sha256-qdUC17r9ZFOm8Z5MpcOITzIIqYqyJm1WmjvjaTDveUg=",
+        "owner": "remotion-dev",
+        "repo": "skills",
+        "rev": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "remotion-dev",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agent-skills-src": "agent-skills-src",
@@ -460,8 +540,12 @@
         "android-re-skill-src": "android-re-skill-src",
         "claude-obsidian-src": "claude-obsidian-src",
         "emil-skills-src": "emil-skills-src",
+        "ffmpeg-skill-src": "ffmpeg-skill-src",
         "graphify-src": "graphify-src",
+        "gsap-skills-src": "gsap-skills-src",
         "home-manager": "home-manager",
+        "hyperframes-src": "hyperframes-src",
+        "impeccable-src": "impeccable-src",
         "inir": "inir",
         "janestreet-skills-src": "janestreet-skills-src",
         "learnharness": "learnharness",
@@ -474,10 +558,28 @@
         "obsidian-second-brain-src": "obsidian-second-brain-src",
         "ponytail-src": "ponytail-src",
         "rea-flake": "rea-flake",
+        "remotion-skills-src": "remotion-skills-src",
+        "rust-anything-src": "rust-anything-src",
         "rust-asc-src": "rust-asc-src",
         "thorn": "thorn",
         "vercel-skills-src": "vercel-skills-src",
         "zen-browser": "zen-browser"
+      }
+    },
+    "rust-anything-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797092985,
+        "narHash": "sha256-gFsVqSKponSgxyEXrxx8mARX1cYpBfJN5gjdvWIj7Po=",
+        "owner": "erkamyaman",
+        "repo": "rust-anything",
+        "rev": "17c1ef2ec3ecea719c4438423f989eb01694771c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "erkamyaman",
+        "repo": "rust-anything",
+        "type": "github"
       }
     },
     "rust-asc-src": {

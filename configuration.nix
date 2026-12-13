@@ -399,6 +399,7 @@
     wget
     whitesur-icon-theme
     wmctrl
+    whisper-cpp
     wl-clipboard
     xfce4-whiskermenu-plugin
     xh
@@ -490,7 +491,10 @@
     })
   ];
 
-  environment.variables = (import ./abbr.nix).variables or {};
+  environment.variables = ((import ./abbr.nix).variables or {}) // {
+    # HyperFrames' cached chrome-headless-shell can't launch on NixOS (missing libs); render with system Chromium
+    HYPERFRAMES_BROWSER_PATH = "${pkgs.chromium}/bin/chromium";
+  };
 
   environment.shellAliases = (import ./abbr.nix).shellAliases // {
     yt-dlp-zen = "yt-dlp --cookies-from-browser firefox";

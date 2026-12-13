@@ -35,6 +35,11 @@
       flake = false;
     };
 
+    rust-anything-src = {
+      url = "github:erkamyaman/rust-anything";
+      flake = false;
+    };
+
     agy-fast-src = {
       url = "github:INK-Q/agy-fast";
       flake = false;
@@ -84,6 +89,33 @@
 
     janestreet-skills-src = {
       url = "github:janestreet/agent_skills";
+      flake = false;
+    };
+
+    # Video / motion skills (hyperframes-registry, gsap-core, gsap-plugins,
+    # impeccable, remotion-maps, ffmpeg-skill)
+    hyperframes-src = {
+      url = "github:heygen-com/hyperframes";
+      flake = false;
+    };
+
+    gsap-skills-src = {
+      url = "github:greensock/gsap-skills";
+      flake = false;
+    };
+
+    impeccable-src = {
+      url = "github:pbakaus/impeccable";
+      flake = false;
+    };
+
+    remotion-skills-src = {
+      url = "github:remotion-dev/skills";
+      flake = false;
+    };
+
+    ffmpeg-skill-src = {
+      url = "github:kajisho5/ffmpeg-skill";
       flake = false;
     };
 
