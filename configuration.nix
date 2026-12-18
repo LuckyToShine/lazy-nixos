@@ -238,6 +238,7 @@
 
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
+    tarball-ttl = 0; # always re-check flake refs, so `nix flake update` never reuses a stale nixpkgs rev
     warn-dirty = false;
     max-jobs = "auto";
     cores = 0;

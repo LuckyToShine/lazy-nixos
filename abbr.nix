@@ -18,8 +18,8 @@
     timesh = "HISTTIMEFORMAT='%F %T' history";
     
     # NixOS shortcuts
-    nrs = "sudo nixos-rebuild switch";
-    gnrs = "cd /etc/nixos/ && sudo nixos-rebuild switch && git add . && git commit -m \"rebuild\" && git push";
+    nrs = "sudo nixos-rebuild switch -L";
+    gnrs = "cd /etc/nixos/ && sudo nixos-rebuild switch -L && git add . && git commit -m \"rebuild\" && git push";
     nfu = "cd /etc/nixos/ && sudo nix flake update --refresh && sudo nixos-rebuild switch -L";
     gnfu = "cd /etc/nixos/ && sudo nix flake update --refresh && sudo nixos-rebuild switch -L && git add . && git commit -m \"flake update\" && git push";
     nsv = "nix store --verify --check-contents --repair";
