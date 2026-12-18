@@ -113,7 +113,9 @@
   services.displayManager.defaultSession = "niri";
 
   networking.firewall.allowedTCPPorts = [ 53317 ];
-  networking.firewall.allowedUDPPorts = [ 53317 ];
+  # Spotifast Soloist zeroconf picks a random ephemeral port per launch
+  networking.firewall.allowedTCPPortRanges = [ { from = 32768; to = 60999; } ];
+  networking.firewall.allowedUDPPorts = [ 53317 5353 ]; # 5353: mDNS for Spotifast Soloist
 
   # Window Manager
   programs.niri = {
@@ -385,7 +387,7 @@
     sd
     shellcheck
     slurp
-    spotify
+#    spotify
     stylua
     syncplay
     tldr

@@ -207,6 +207,24 @@ let
   };
 in
 {
+  imports = [
+    inputs.spicetify-nix.homeManagerModules.default
+  ];
+  programs.spicetify =
+    let
+      spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+    in
+    {
+      enable = true;
+      enabledExtensions = with spicePkgs.extensions; [
+        adblockify
+        hidePodcasts
+        shuffle
+      ];
+      theme = spicePkgs.themes.catppuccin;
+      colorScheme = "mocha";
+    };
+  
   home.stateVersion = "26.05";
   programs.home-manager.enable = true;
 
@@ -219,6 +237,7 @@ in
     agy-fast
     inputs.thorn.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
+    inputs.spotifast.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   # OmniRoute autostart (NixOS-safe replacement for `omniroute autostart enable`,

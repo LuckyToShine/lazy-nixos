@@ -151,6 +151,15 @@
       url = "git+file:///home/lazy/thorn";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    spotifast = {
+      url = "github:crmne/spotifast";
+    };
+
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, nix-matlab, nix-claude-code, ... }@inputs: {
