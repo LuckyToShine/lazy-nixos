@@ -50,7 +50,7 @@
     "net.ipv4.tcp_wmem" = "4096 87380 1073741824";
   };
 
-  powerManagement.cpuFreqGovernor = "performance";
+  # CPU governor is left to power-profiles-daemon (powerprofilesctl set performance)
 
   # Wayland LED (WLED)
   services.udev.extraRules = ''
@@ -94,19 +94,7 @@
       layout = "us";
       variant = "";
     };
-    desktopManager = {
-      xterm.enable = false;
-      xfce.enable = true;
-    };
- 
-    windowManager.i3 = {
-      enable = true;
-      extraPackages = with pkgs; [
-        dmenu #application launcher most people use
-        i3status # gives you the default i3 status bar
-        i3lock #default i3 screen locker
-      ];
-    };
+    desktopManager.xterm.enable = false;
   };
 
   services.displayManager.sddm.enable = true;
@@ -245,6 +233,7 @@
       };
     })
     inputs.nix-claude-code.overlays.default
+    inputs.rust-overlay.overlays.default
   ];
 
   nix.settings = {
@@ -281,6 +270,12 @@
   programs.bash.enable = true;
   programs.dconf.enable = true;
   programs.nix-ld.enable = true;
+
+  # Loads a repo's .envrc on cd; nix-direnv caches `use flake` shells
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
 
   # Zen as the default browser for links (http/https) and HTML files
   xdg.mime.defaultApplications = {
@@ -323,14 +318,11 @@
     bat
     binaryen
     btop
-    cargo
     cargo-nextest
     chromium # driven by the chrome-devtools MCP for THORN play-checks
     claude-code
-    clippy
     curl
     delta
-    direnv
     dtc
     dysk
     efibootmgr
@@ -381,8 +373,11 @@
     procps
     python3Packages.pillow
     ripgrep
-    rustc
-    rustfmt
+    # Stable Rust + wasm32 target for THORN (replaces nixpkgs cargo/rustc/clippy/rustfmt)
+    (rust-bin.stable.latest.default.override {
+      extensions = [ "rust-src" "rust-analyzer" "clippy" "rustfmt" ];
+      targets = [ "wasm32-unknown-unknown" ];
+    })
     satty
     sd
     shellcheck
@@ -403,7 +398,6 @@
     wmctrl
     whisper-cpp
     wl-clipboard
-    xfce4-whiskermenu-plugin
     xh
     yazi  
     ydotool
@@ -439,7 +433,6 @@
     cava
     cliphist
     fuzzel
-    imagemagick
     jq
     libnotify
     libqalculate
@@ -449,7 +442,6 @@
     translate-shell
     uv
     wf-recorder
-    wl-clipboard
     wlsunset
 
     # -------------------------

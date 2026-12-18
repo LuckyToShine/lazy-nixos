@@ -119,6 +119,12 @@
       flake = false;
     };
 
+    # Rust toolchain with the wasm32 target (THORN)
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
